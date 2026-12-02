@@ -3,7 +3,7 @@ struct GrayscaleMap {
     size: (usize, usize),
 }
 
-fn new_map(size: (usize, usize), pixels: Vec<u8>) -> GreyscaleMap {
+fn new_map(size: (usize, usize), pixels: Vec<u8>) -> GrayscaleMap {
     assert_eq!(pixels.len(), size.0 * size.1);
     GrayscaleMap { pixels, size }
 }
@@ -60,6 +60,9 @@ impl Queue {
     }
 }
 
+use std::cell::RefCell;
+
+
 fn main() {
     let width = 1024;
     let height = 576;
@@ -68,4 +71,15 @@ fn main() {
         size: (width, height),
     };
     println!("Hello, world!");
+     
+    let ref_cell: RefCell<String> = RefCell::new("hello".to_string());
+    
+    let r = ref_cell.borrow();
+    let count = r.len();
+    assert_eq!(count, 5);
+    
+    // note RefCell checks are *runtime* checks wheres normal rust borrowing rules
+    // are applied at compile time
+    let mut w = ref_cell.borrow_mut(); // panic: already borrowed
+    w.push_str(" world")
 }
