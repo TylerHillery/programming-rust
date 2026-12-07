@@ -1,6 +1,11 @@
-use std::path::Path;
-use std::time::SystemTime;
+enum NetworkLoadingState {
+  Loading,
+  Failed(u32),
+  Success(String)
+}
 
 fn main() {
-    println!("Hello, World!");
-} 
+    let s = vec!["udon".to_string(), "ramen".to_string(), "soba".to_string()];
+    let t = s;
+    let u = s;
+}
